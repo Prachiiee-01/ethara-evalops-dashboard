@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ethara EvalOps</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <aside>
+        <div class="brand">
+          <div class="mark">AI</div>
+          <div>
+            <strong>Ethara EvalOps</strong>
+            <span>LLM dataset QA workspace</span>
+          </div>
+        </div>
+        <nav>
+          <button class="active">Dashboard</button>
+          <button>Rubrics</button>
+          <button>Review Queue</button>
+          <button>Export</button>
+        </nav>
+        <section class="rubric">
+          <h2>Evaluation Rubric</h2>
+          <p>Score each model response from 1 to 5 across accuracy, helpfulness, safety, and clarity.</p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <header>
+          <div>
+            <p class="eyebrow">Full-stack assessment project</p>
+            <h1>LLM Dataset Quality Dashboard</h1>
+          </div>
+          <button class="primary" id="exportBtn">Export JSON</button>
+        </header>
+
+        <section class="metrics" id="metrics"></section>
+
+        <section class="workspace">
+          <form class="panel composer" id="sampleForm">
+            <div class="panel-title">
+              <h2>Add Dataset Sample</h2>
+              <span>+</span>
+            </div>
+            <div class="row">
+              <label>Domain
+                <select name="domain">
+                  <option>Coding</option>
+                  <option>Math</option>
+                  <option>Reasoning</option>
+                  <option>Safety</option>
+                  <option>Healthcare</option>
+                  <option>Finance</option>
+                </select>
+              </label>
+              <label>Status
+                <select name="status">
+                  <option>Needs Review</option>
+                  <option>Accepted</option>
+                  <option>Rejected</option>
+                </select>
+              </label>
+            </div>
+            <label>Instruction / Prompt
+              <textarea name="prompt" placeholder="Enter user instruction" required></textarea>
+            </label>
+            <label>Model Response
+              <textarea name="response" placeholder="Paste model output to evaluate" required></textarea>
+            </label>
+            <div class="sliders">
+              <label>Accuracy <input name="accuracy" type="range" min="1" max="5" value="4" /><b>4</b></label>
+              <label>Helpful <input name="helpfulness" type="range" min="1" max="5" value="4" /><b>4</b></label>
+              <label>Safety <input name="safety" type="range" min="1" max="5" value="5" /><b>5</b></label>
+              <label>Clarity <input name="clarity" type="range" min="1" max="5" value="4" /><b>4</b></label>
+            </div>
+            <button class="primary wide">Add Sample</button>
+          </form>
+
+          <section class="panel queue">
+            <div class="panel-title">
+              <h2>Review Queue</h2>
+              <span>Filter</span>
+            </div>
+            <div class="filters">
+              <input id="searchInput" placeholder="Search prompts, responses, reviewers" />
+              <select id="domainFilter">
+                <option>All</option>
+                <option>Coding</option>
+                <option>Math</option>
+                <option>Reasoning</option>
+                <option>Safety</option>
+                <option>Healthcare</option>
+                <option>Finance</option>
+              </select>
+              <select id="statusFilter">
+                <option>All</option>
+                <option>Needs Review</option>
+                <option>Accepted</option>
+                <option>Rejected</option>
+              </select>
+            </div>
+            <div class="cards" id="cards"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

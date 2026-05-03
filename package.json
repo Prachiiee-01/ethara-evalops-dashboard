@@ -1,0 +1,18 @@
+{
+  "name": "ethara-evalops-dashboard",
+  "version": "1.0.0",
+  "description": "Full-stack LLM dataset quality and evaluation dashboard for Ethara AI assessment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "llm",
+    "dataset",
+    "evaluation",
+    "rlhf",
+    "sft"
+  ],
+  "author": "Prachi",
+  "license": "MIT"
+}
